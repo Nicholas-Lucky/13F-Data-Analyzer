@@ -28,6 +28,10 @@
 
 ### [requests 2.34.2](https://pypi.org/project/requests/)
 
+# Python Custom Modules
+
+### [Python – Import module from different directory](https://www.geeksforgeeks.org/python/python-import-module-from-different-directory/)
+
 # Python Pandas
 
 ### [pandas.read_csv](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)
