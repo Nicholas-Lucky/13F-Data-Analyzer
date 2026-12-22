@@ -1,14 +1,18 @@
+# ------------------ Imports ------------------ #
 from urllib.request import urlopen, Request
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
-
 from gzip import decompress
+
 import requests
 import zipfile
 import io
 
 from time import sleep
 import pandas as pd
+
+import data_processing
+# --------------------------------------------- #
 
 def print_debug(s):
     print(f"DEBUG: {s}")
@@ -22,18 +26,21 @@ def request_break():
 
     sleep(request_buffer_time_in_seconds)
 
-# TODO: Work on turning the main() function into this function (excluding the part of making the pandas dataframes part that is for data_processing.py)
+def get_13f_data_sets_url():
+    return "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets"
 
-def main():
-    url = "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets"
-
-    headers = {
+def get_headers():
+    return {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         "Accept-Language": "en-US,en;q=0.5",
         "Accept-Encoding": "gzip, deflate",
         "Connection": "keep-alive",
         "Host": "www.sec.gov"
     }
+
+def open_sec_13f_site():
+    url = get_13f_data_sets_url()
+    headers = get_headers()
 
     request = Request(url, headers=headers)
     page = urlopen(request)
@@ -45,7 +52,14 @@ def main():
 
     text = soup.get_text()
     # print_debug(text)
-    
+
+    return soup
+
+def extract_13f_data():
+    url = get_13f_data_sets_url()
+    headers = get_headers()
+    soup = open_sec_13f_site()
+
     # Source: https://stackoverflow.com/questions/70120185/using-beautiful-soup-to-log-in-web-page-and-download-multiple-zip-files
     # I guess the idea is that zip files are presented as links, which makes sense
     DATA_FOLDER = "automated_extracted_test_data"
@@ -55,62 +69,26 @@ def main():
         # print_debug(link["href"][-4:])
 
         if link["href"][-4:] == ".zip":
-            # print_debug(link["href"][-4:])
-            # print_debug(link["href"])
             print_debug("got here, before downloading a zip file")
 
+            # Download the zip file into... the ram I think?
             download_url = urljoin(url, link["href"])
             zip_file_response = requests.get(url=download_url, headers=headers)
             content = zip_file_response.content
 
+            # Don't make too many requests too quickly
+            request_break()
+
             print_debug("got here, after maybe downloading a zip file")
 
+            # Extract the zip file contents into our specified data folder
             with zipfile.ZipFile(io.BytesIO(content)) as zf:
                 zf.extractall(DATA_FOLDER)
 
             print_debug("got here, after extracting the zip file into another folder")
 
-            # Don't make too many requests too quickly
-            request_break()
+            # Make dataframes from the extracted data
+            data = data_processing.relavant_tsvs_to_dataframes(DATA_FOLDER)
 
             # This is to just download one zip file for now for testing
             break
-
-    # Turn the extracted data files (.tsv) into dataframes
-    submission_data_file = pd.read_csv(f"{DATA_FOLDER}/SUBMISSION.tsv", sep='\t', dtype=str)
-    print(submission_data_file.head())
-    print(submission_data_file.columns.to_list())
-
-    coverpage_data_file = pd.read_csv(f"{DATA_FOLDER}/COVERPAGE.tsv", sep='\t', dtype=str)
-    print(coverpage_data_file.head())
-    print(coverpage_data_file.columns.to_list())
-    
-    infotable_data_file = pd.read_csv(f"{DATA_FOLDER}/INFOTABLE.tsv", sep='\t', dtype=str)
-    print(infotable_data_file.head())  # This seems like a bigger dataframe so it took longer than the prev two dataframes to load
-    print(infotable_data_file.columns.to_list())
-
-    # Try to merge the dataframes together
-    # TODO: Should we worry about overlapping columns?
-    # TODO: What kind of join/merge shoud we do?
-
-    """ For now (we can change it later) we're trying an inner join type of merge, in that if we're going to
-        have rows, we should prob have data in those rows instead of just a NaN or smth that might otherwise
-        be a little complex to extract some type of data from. Although ACCESSION_NUMBERS with no subsequent
-        data may or may not be interesting as well """
-    submission_coverpage_data_file = pd.merge(left=submission_data_file,
-                                              right=coverpage_data_file,
-                                              on="ACCESSION_NUMBER",
-                                              how="inner",
-                                              validate="one_to_one")
-
-    submission_coverpage_infotable_data_file = pd.merge(left=submission_coverpage_data_file,
-                                                        right=infotable_data_file,
-                                                        on="ACCESSION_NUMBER",
-                                                        how="inner",
-                                                        validate="one_to_many")
-    
-    print(submission_coverpage_infotable_data_file.head())
-    print(submission_coverpage_infotable_data_file.columns.to_list())
-
-main()
-
