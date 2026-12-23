@@ -46,9 +46,17 @@
 
 ### [pandas.DataFrame.merge](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html)
 
+### [Merge, join, concatenate and compare](https://pandas.pydata.org/docs/user_guide/merging.html)
+
+### [pandas.concat](https://pandas.pydata.org/docs/reference/api/pandas.concat.html#pandas.concat)
+
+### [Appending two dataframes with same columns, different order](https://stackoverflow.com/questions/21435176/appending-two-dataframes-with-same-columns-different-order)
+
 # Python Methods
 
 ### [Python String replace() Method](https://www.w3schools.com/python/ref_string_replace.asp)
+
+### [Handling missing keys in Python dictionaries](https://www.geeksforgeeks.org/python/handling-missing-keys-python-dictionaries/)
 
 # Data Scraping
 
