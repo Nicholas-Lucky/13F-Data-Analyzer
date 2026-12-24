@@ -52,6 +52,10 @@
 
 ### [Appending two dataframes with same columns, different order](https://stackoverflow.com/questions/21435176/appending-two-dataframes-with-same-columns-different-order)
 
+### [pandas.DataFrame.duplicated](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html)
+
+### [pandas: Find, count, drop duplicates (duplicated, drop_duplicates)](https://note.nkmk.me/en/python-pandas-duplicated-drop-duplicates/)
+
 # Python Methods
 
 ### [Python String replace() Method](https://www.w3schools.com/python/ref_string_replace.asp)
