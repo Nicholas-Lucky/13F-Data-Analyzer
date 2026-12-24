@@ -1,21 +1,18 @@
 import pandas as pd
-
-def peek_into_dataframe(dataframe):
-    print(dataframe.head())
-    print(dataframe.columns.to_list())
+import data_validation
 
 def relavant_tsvs_to_dataframes(data_folder_path):
     dataframes_to_return = {}
     
     # Turn the extracted data files (.tsv) into dataframes
     submission_data_file = pd.read_csv(f"{data_folder_path}/SUBMISSION.tsv", sep='\t', dtype=str)
-    peek_into_dataframe(submission_data_file)
+    data_validation.peek_into_dataframe(submission_data_file)
 
     coverpage_data_file = pd.read_csv(f"{data_folder_path}/COVERPAGE.tsv", sep='\t', dtype=str)
-    peek_into_dataframe(coverpage_data_file)
+    data_validation.peek_into_dataframe(coverpage_data_file)
     
     infotable_data_file = pd.read_csv(f"{data_folder_path}/INFOTABLE.tsv", sep='\t', dtype=str)
-    peek_into_dataframe(infotable_data_file) # This seems like a bigger dataframe so it took longer than the prev two dataframes to load
+    data_validation.peek_into_dataframe(infotable_data_file) # This seems like a bigger dataframe so it took longer than the prev two dataframes to load
 
     # Try to merge the dataframes together
     # TODO: Should we worry about overlapping columns?
@@ -37,7 +34,7 @@ def relavant_tsvs_to_dataframes(data_folder_path):
                                                         how="inner",
                                                         validate="one_to_many")
 
-    peek_into_dataframe(submission_coverpage_infotable_data_file)
+    data_validation.peek_into_dataframe(submission_coverpage_infotable_data_file)
 
     # Return the data dataframes in a big dictionary in case we want to access any of them individually
     dataframes_to_return["submission"] = submission_data_file
