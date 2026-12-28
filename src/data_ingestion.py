@@ -14,6 +14,7 @@ import pandas as pd
 import data_processing
 # --------------------------------------------- #
 
+# TODO: Look into the logging module as a maybe better way to do print debugging
 def print_debug(s):
     print(f"DEBUG: {s}")
 
@@ -76,10 +77,11 @@ def download_and_extract_zip_file(url, link, headers, data_folder_path):
 
     print_debug("got here, after extracting the zip file into another folder")
 
-
-
 def extract_13f_data():
     historical_data = {}
+    submissions = []
+    coverpages = []
+    infotables = []
 
     url = get_13f_data_sets_url()
     headers = get_headers()
@@ -88,7 +90,6 @@ def extract_13f_data():
     # Source: https://stackoverflow.com/questions/70120185/using-beautiful-soup-to-log-in-web-page-and-download-multiple-zip-files
     # I guess the idea is that zip files are presented as links, which makes sense
     DATA_FOLDER = "automated_extracted_test_data"
-
 
     # This is to just download two zip files for now for testing
     zip_files_downloaded = 0
@@ -104,33 +105,22 @@ def extract_13f_data():
             # This is to just download two zip files for now for testing
             zip_files_downloaded += 1
 
-            # Make dataframes from the extracted data
-            data = data_processing.relavant_tsvs_to_dataframes(DATA_FOLDER)
-
-            # Add this data to historical_data
+            # Make dataframes from the extracted data and store them to be concatenated later
             """ data["submission"] = submission_data_file
                 data["coverpage"] = coverpage_data_file
                 data["infotable"] = infotable_data_file
-                data["merged"] = submission_coverpage_infotable_data_file """
+                data["merged"] = merged_data (set to None by default) """
             
-            if "submission" not in historical_data:
-                historical_data["submission"] = data["submission"]
-                historical_data["coverpage"] = data["coverpage"]
-                historical_data["infotable"] = data["infotable"]
-                historical_data["merged"] = data["merged"]
-            else:
-                # TODO: This is not tested yet, test it when you can
-                updated_submission = pd.concat(objs=[historical_data["submission"], data["submission"]], ignore_index=True)
-                updated_coverpage = pd.concat(objs=[historical_data["coverpage"], data["coverpage"]], ignore_index=True)
-                updated_infotable = pd.concat(objs=[historical_data["infotable"], data["infotable"]], ignore_index=True)
-                updated_merged = pd.concat(objs=[historical_data["merged"], data["merged"]], ignore_index=True)
-
-                historical_data["submission"] = updated_submission
-                historical_data["coverpage"] = updated_coverpage
-                historical_data["infotable"] = updated_infotable
-                historical_data["merged"] = updated_merged
+            data = data_processing.relavant_tsvs_to_dataframes(DATA_FOLDER)
+            submissions.append(data["submission"])
+            coverpages.append(data["coverpage"])
+            infotables.append(data["infotable"])
 
             # This is to just download two zip files for now for testing
             if zip_files_downloaded >= 2:
                 break
+    
+    # Consolidate the SUBMISSION.tsv's, COVERPAGE.tsv's, and INFOTABLE.tsv's into historical_data
+    historical_data = data_processing.consolidate_historical_data(historical_data, submissions, coverpages, infotables)
+    return historical_data
 
