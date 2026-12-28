@@ -1,3 +1,4 @@
 .vscode/
 automated_extracted_test_data/
 __pycache__
+src/__pycache__/

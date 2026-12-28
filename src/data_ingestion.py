@@ -12,14 +12,11 @@ from time import sleep
 import pandas as pd
 
 import data_processing
+import utils
 # --------------------------------------------- #
 
-# TODO: Look into the logging module as a maybe better way to do print debugging
-def print_debug(s):
-    print(f"DEBUG: {s}")
-
 def request_break():
-    print_debug("request_break called")
+    utils.print_debug("request_break called")
 
     MAX_ACCESS_RATE_PER_SECOND = 10
     EXTRA_BUFFER_TIME = 0.1
@@ -51,7 +48,7 @@ def open_sec_13f_site():
     
     soup = BeautifulSoup(html, "html.parser")
     text = soup.get_text()
-    # print_debug(text)
+    # utils.print_debug(text)
 
     return soup
 
@@ -59,7 +56,7 @@ def open_sec_13f_site():
 # I don't really mind deleting this and adding this back into the extract_13f_data() function if we need to
 # TODO: This is not tested yet, test it when you can
 def download_and_extract_zip_file(url, link, headers, data_folder_path):
-    print_debug("got here, before downloading a zip file")
+    utils.print_debug("got here, before downloading a zip file")
 
     # Download the zip file into... the ram I think?
     download_url = urljoin(url, link)
@@ -69,13 +66,13 @@ def download_and_extract_zip_file(url, link, headers, data_folder_path):
     # Don't make too many requests too quickly
     request_break()
 
-    print_debug("got here, after maybe downloading a zip file")
+    utils.print_debug("got here, after maybe downloading a zip file")
 
     # Extract the zip file contents into our specified data folder
     with zipfile.ZipFile(io.BytesIO(content)) as zf:
         zf.extractall(data_folder_path)
 
-    print_debug("got here, after extracting the zip file into another folder")
+    utils.print_debug("got here, after extracting the zip file into another folder")
 
 def extract_13f_data():
     historical_data = {}
@@ -95,8 +92,8 @@ def extract_13f_data():
     zip_files_downloaded = 0
 
     for link in soup.find_all("a"):
-        # print_debug(link["href"])
-        # print_debug(link["href"][-4:])
+        # utils.print_debug(link["href"])
+        # utils.print_debug(link["href"][-4:])
 
         if link["href"][-4:] == ".zip":
             # Download and extract this particular .zip file

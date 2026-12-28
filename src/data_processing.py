@@ -1,15 +1,23 @@
 import pandas as pd
 import data_validation
+import utils
 
 def consolidate_historical_data(historical_data, submissions, coverpages, infotables):
     # TODO: This is not tested yet, test it when you can
     historical_data["submission"] = pd.concat(objs=submissions, ignore_index=True)
+    utils.print_debug("submisions concatenated into historical_data")
+
     historical_data["coverpage"] = pd.concat(objs=coverpages, ignore_index=True)
+    utils.print_debug("coverpages concatenated into historical_data")
+
     historical_data["infotable"] = pd.concat(objs=infotables, ignore_index=True)
+    utils.print_debug("infotables concatenated into historical_data")
+
     historical_data["merged"] = merge_dataframes_horizontally(on="ACCESSION_NUMBER",
                                                               dataframes_list=[historical_data["submission"],
                                                                                historical_data["coverpage"],
                                                                                historical_data["infotable"]])
+    utils.print_debug("concatenated submission, coverpage, and infotable dataframes merged and stored into historical_data")
 
 def merge_dataframes_horizontally(on, dataframes_list):
     if len(dataframes_list) == 0:
