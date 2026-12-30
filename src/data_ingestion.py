@@ -12,6 +12,7 @@ from time import sleep
 import pandas as pd
 
 import data_processing
+import data_validation
 import utils
 # --------------------------------------------- #
 
@@ -74,6 +75,14 @@ def download_and_extract_zip_file(url, link, headers, data_folder_path):
 
     utils.print_debug("got here, after extracting the zip file into another folder")
 
+def get_number_of_zip_files_to_download(found_links):
+    zip_file_count = 0
+    for link in found_links:
+        if link["href"][-4:] == ".zip":
+            zip_file_count += 1
+
+    return zip_file_count
+
 def extract_13f_data():
     historical_data = {}
     submissions = []
@@ -90,12 +99,15 @@ def extract_13f_data():
 
     # This is to just download two zip files for now for testing
     zip_files_downloaded = 0
-
+    total_zip_file_count = get_number_of_zip_files_to_download(soup.find_all("a"))
+    
     for link in soup.find_all("a"):
         # utils.print_debug(link["href"])
         # utils.print_debug(link["href"][-4:])
 
         if link["href"][-4:] == ".zip":
+            utils.print_debug(f"Downloading file {zip_files_downloaded + 1} / {total_zip_file_count}")
+
             # Download and extract this particular .zip file
             download_and_extract_zip_file(url=url, link=link["href"], headers=headers, data_folder_path=DATA_FOLDER)
 
@@ -118,6 +130,8 @@ def extract_13f_data():
                 break
     
     # Consolidate the SUBMISSION.tsv's, COVERPAGE.tsv's, and INFOTABLE.tsv's into historical_data
-    historical_data = data_processing.consolidate_historical_data(historical_data, submissions, coverpages, infotables)
+    data_processing.consolidate_historical_data(historical_data, submissions, coverpages, infotables)
+    data_validation.peek_into_dataframe(historical_data["merged"])
+
     return historical_data
 
