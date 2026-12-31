@@ -58,6 +58,10 @@
 
 ### [How can I concat multiple dataframes in Python? \[duplicate\]](https://stackoverflow.com/questions/53877687/how-can-i-concat-multiple-dataframes-in-python)
 
+### [pandas.DataFrame.memory_usage](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.memory_usage.html)
+
+### [How to estimate how much memory a Pandas' DataFrame will need?](https://stackoverflow.com/questions/18089667/how-to-estimate-how-much-memory-a-pandas-dataframe-will-need)
+
 # Python Methods
 
 ### [Python String replace() Method](https://www.w3schools.com/python/ref_string_replace.asp)
@@ -71,6 +75,8 @@
 ### [8.4. Raising Exceptions](https://docs.python.org/3/tutorial/errors.html#raising-exceptions)
 
 ### [Concrete exceptions](https://docs.python.org/3/builtins/exceptions.html#concrete-exceptions)
+
+### [Python round() Function](https://www.w3schools.com/python/ref_func_round.asp)
 
 # Data Scraping
 
@@ -89,4 +95,8 @@
 ### [SQL Joins](https://www.w3schools.com/sql/sql_join.asp)
 
 ### [Types of Joins](https://knowthecode.io/labs/get-posts-by-terms/episode-6)
+
+# Other Sources
+
+### [Bytes to MB Conversion](https://www.gbmb.org/bytes-to-mb)
 

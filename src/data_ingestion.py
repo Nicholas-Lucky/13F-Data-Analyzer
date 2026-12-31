@@ -83,7 +83,7 @@ def get_number_of_zip_files_to_download(found_links):
 
     return zip_file_count
 
-def extract_13f_data():
+def extract_13f_data(chosen_data_columns):
     historical_data = {}
     submissions = []
     coverpages = []
@@ -120,7 +120,7 @@ def extract_13f_data():
                 data["infotable"] = infotable_data_file
                 data["merged"] = merged_data (set to None by default) """
             
-            data = data_processing.relavant_tsvs_to_dataframes(DATA_FOLDER)
+            data = data_processing.relavant_tsvs_to_dataframes(data_folder_path=DATA_FOLDER, chosen_data_columns=chosen_data_columns)
             submissions.append(data["submission"])
             coverpages.append(data["coverpage"])
             infotables.append(data["infotable"])
@@ -133,5 +133,6 @@ def extract_13f_data():
     data_processing.consolidate_historical_data(historical_data, submissions, coverpages, infotables)
     data_validation.peek_into_dataframe(historical_data["merged"])
 
-    return historical_data
+    # return historical_data
+    return historical_data["merged"]
 
