@@ -60,6 +60,15 @@ def display_historical_data_dataframe_shapes(historical_data):
 
         print(f"\t{dataframe_name}: {historical_data[dataframe_name].shape}")
 
+def display_historical_data_dataframe_column_datatypes(historical_data):
+    utils.print_debug("Historical Data Dataframe Column Datatypes:")
+    for dataframe_name in historical_data:
+        if historical_data[dataframe_name] is None:
+            print(f"\t{dataframe_name}: is None")
+            continue
+
+        print(f"\t{dataframe_name}: {historical_data[dataframe_name].dtypes}")
+
 # High-level function to call some of the above testing functions for the historical data
 # (for abstraction, remove if this is unnecessary)
 def validate_historical_data(historical_data):
@@ -67,3 +76,5 @@ def validate_historical_data(historical_data):
     display_historical_data_memory_usage_by_item(historical_data)
     count_duplicate_accession_numbers(historical_data)
     display_historical_data_dataframe_shapes(historical_data)
+    display_historical_data_dataframe_column_datatypes(historical_data)
+

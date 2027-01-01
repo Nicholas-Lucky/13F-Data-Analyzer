@@ -70,6 +70,12 @@
 
 ### [pandas.DataFrame.shape](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.shape.html)
 
+### [pandas.DataFrame.dtypes](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dtypes.html)
+
+### [How do I select a subset of a DataFrame?](https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html#)
+
+### [How to check dtype for all columns in a Pandas dataframe?](https://stackoverflow.com/questions/40353079/how-to-check-dtype-for-all-columns-in-a-pandas-dataframe)
+
 # Python Methods
 
 ### [Python String replace() Method](https://www.w3schools.com/python/ref_string_replace.asp)

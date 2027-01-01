@@ -135,6 +135,9 @@ def extract_13f_data(chosen_data_columns):
 
     data_validation.validate_historical_data(historical_data)
 
+    # TODO: Turn some of the columns in historical_data["infotable"] into numbers like integers (like the value and the shares)
+    # ^^ everything is still a string at the moment
+
     # return historical_data["merged"]
     return historical_data
 
