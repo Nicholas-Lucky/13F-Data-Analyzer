@@ -33,7 +33,7 @@ def get_chosen_data_columns():
     return chosen_data_columns
 
 def main():
-    data_ingestion.extract_13f_data(chosen_data_columns=get_chosen_data_columns())
+    historical_data = data_ingestion.extract_13f_data(chosen_data_columns=get_chosen_data_columns())
 
 main()
 

@@ -9,34 +9,61 @@ def peek_into_dataframe(dataframe):
     print(dataframe.head())
     print(dataframe.columns.to_list())
 
-def count_duplicate_accession_numbers(submission: pd.DataFrame, coverpage: pd.DataFrame, infotable: pd.DataFrame, merged: pd.DataFrame=None):
-    duplicated_accession_numbers_in_submission = submission["ACCESSION_NUMBER"].duplicated().sum()
-    duplicated_accession_numbers_in_coverpage = coverpage["ACCESSION_NUMBER"].duplicated().sum()
-    duplicated_accession_numbers_in_infotable = infotable["ACCESSION_NUMBER"].duplicated().sum()
-    duplicated_accession_numbers_in_merged = None
+def count_duplicate_accession_numbers(historical_data):
+    for dataframe_name in historical_data:
+        if historical_data[dataframe_name] is None:
+            print(f"Duplicate accession numbers in {dataframe_name}: 0 ({dataframe_name} is None)")
+            continue
 
-    print(f"Duplicate accession numbers in SUBMISSION.tsv: {duplicated_accession_numbers_in_submission}")
-    print(f"Duplicate accession numbers in COVERPAGE.tsv: {duplicated_accession_numbers_in_coverpage}")
-    print(f"Duplicate accession numbers in INFOTABLE.tsv: {duplicated_accession_numbers_in_infotable}")
-
-    if merged is not None:
-        duplicated_accession_numbers_in_merged = merged["ACCESSION_NUMBER"].duplicated().sum()
-        print(f"Duplicate accession numbers in the merged dataframe: {duplicated_accession_numbers_in_merged}")
+        duplicated_accession_numbers = historical_data[dataframe_name]["ACCESSION_NUMBER"].duplicated().sum()
+        print(f"Duplicate accession numbers in {dataframe_name}: {duplicated_accession_numbers}")
 
 def display_historical_data_memory_usage(historical_data):
     BYTES_PER_MEGABYTE = 1_048_576
     total_memory_megabytes = 0
 
     utils.print_debug("Memory Usage of Historical Data:")
-    for dataframe_name, dataframe_object in historical_data:
-        if dataframe_object is None:
+    for dataframe_name in historical_data:
+        if historical_data[dataframe_name] is None:
             print(f"\t{dataframe_name}: 0 MB")
             continue
 
-        memory_usage_bytes = dataframe_object.memory_usage(index=True, deep=True)
+        memory_usage_bytes = historical_data[dataframe_name].memory_usage(index=True, deep=True).sum()
         memory_usage_megabytes = round(memory_usage_bytes / BYTES_PER_MEGABYTE, 2)
 
         print(f"\t{dataframe_name}: {memory_usage_megabytes} MB")
         total_memory_megabytes += memory_usage_megabytes
 
     print(f"\tTotal memory usage: {total_memory_megabytes} MB")
+
+def display_historical_data_memory_usage_by_item(historical_data, top_how_many=None):
+    utils.print_debug("Memory Usage of Historical Data by Item:")
+    for dataframe_name in historical_data:
+        if historical_data[dataframe_name] is None:
+            print(f"\t{dataframe_name}: 0 MB")
+            continue
+
+        memory_usage = historical_data[dataframe_name].memory_usage(index=True, deep=True)
+        
+        if top_how_many is not None and top_how_many > 0:
+            print(f"\t{dataframe_name}: {memory_usage.nlargest(top_how_many)}")
+            continue
+
+        print(f"\t{dataframe_name}: {memory_usage.sort_values()}")
+
+def display_historical_data_dataframe_shapes(historical_data):
+    utils.print_debug("Shape of Historical Data Dataframes:")
+    for dataframe_name in historical_data:
+        if historical_data[dataframe_name] is None:
+            print(f"\t{dataframe_name}: is None")
+            continue
+
+        print(f"\t{dataframe_name}: {historical_data[dataframe_name].shape}")
+
+# High-level function to call some of the above testing functions for the historical data
+# (for abstraction, remove if this is unnecessary)
+def validate_historical_data(historical_data):
+    display_historical_data_memory_usage(historical_data)
+    display_historical_data_memory_usage_by_item(historical_data)
+    count_duplicate_accession_numbers(historical_data)
+    display_historical_data_dataframe_shapes(historical_data)

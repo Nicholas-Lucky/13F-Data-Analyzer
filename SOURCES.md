@@ -62,6 +62,14 @@
 
 ### [How to estimate how much memory a Pandas' DataFrame will need?](https://stackoverflow.com/questions/18089667/how-to-estimate-how-much-memory-a-pandas-dataframe-will-need)
 
+### [pandas.Series](https://pandas.pydata.org/docs/reference/api/pandas.Series.html)
+
+### [pandas.Series.nlargest](https://pandas.pydata.org/docs/reference/api/pandas.Series.nlargest.html#pandas.Series.nlargest)
+
+### [pandas.Series.sort_values](https://pandas.pydata.org/docs/reference/api/pandas.Series.sort_values.html#pandas.Series.sort_values)
+
+### [pandas.DataFrame.shape](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.shape.html)
+
 # Python Methods
 
 ### [Python String replace() Method](https://www.w3schools.com/python/ref_string_replace.asp)

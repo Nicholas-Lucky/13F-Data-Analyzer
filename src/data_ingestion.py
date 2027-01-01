@@ -130,9 +130,11 @@ def extract_13f_data(chosen_data_columns):
                 break
     
     # Consolidate the SUBMISSION.tsv's, COVERPAGE.tsv's, and INFOTABLE.tsv's into historical_data
-    data_processing.consolidate_historical_data(historical_data, submissions, coverpages, infotables)
+    data_processing.consolidate_historical_data(historical_data, submissions, coverpages, infotables, also_return_merged=True)
     data_validation.peek_into_dataframe(historical_data["merged"])
 
-    # return historical_data
-    return historical_data["merged"]
+    data_validation.validate_historical_data(historical_data)
+
+    # return historical_data["merged"]
+    return historical_data
 

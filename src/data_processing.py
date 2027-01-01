@@ -72,24 +72,10 @@ def relavant_tsvs_to_dataframes(data_folder_path, chosen_data_columns={"submissi
 
     merged_data = None
     if also_return_merged:
-        merged_data = merge_dataframes_horizontally(on="ACCESSION_NUMBER", dataframes_list=[submission_data_file, coverpage_data_file, infotable_data_file])
-        
-        # submission_coverpage_data_file = pd.merge(left=submission_data_file,
-        #                                           right=coverpage_data_file,
-        #                                           on="ACCESSION_NUMBER",
-        #                                           how="inner",
-        #                                           validate="one_to_one")
-
-        # submission_coverpage_infotable_data_file = pd.merge(left=submission_coverpage_data_file,
-        #                                                     right=infotable_data_file,
-        #                                                     on="ACCESSION_NUMBER",
-        #                                                     how="inner",
-        #                                                     validate="one_to_many")
-
-        # data_validation.peek_into_dataframe(submission_coverpage_infotable_data_file)
-
-        # dataframes_to_return["merged"] = submission_coverpage_infotable_data_file
-
+        merged_data = merge_dataframes_horizontally_hardcoded(on="ACCESSION_NUMBER",
+                                                              submission=submission_data_file,
+                                                              coverpage=coverpage_data_file,
+                                                              infotable=infotable_data_file)
 
     # Return the data dataframes in a big dictionary in case we want to access any of them individually
     dataframes_to_return["submission"] = submission_data_file
