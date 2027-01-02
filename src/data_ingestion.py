@@ -55,7 +55,6 @@ def open_sec_13f_site():
 
 # Note: So far this is purely for more modularity and readability in the extract_13f_data() function
 # I don't really mind deleting this and adding this back into the extract_13f_data() function if we need to
-# TODO: This is not tested yet, test it when you can
 def download_and_extract_zip_file(url, link, headers, data_folder_path):
     utils.print_debug("got here, before downloading a zip file")
 
@@ -131,13 +130,7 @@ def extract_13f_data(chosen_data_columns):
     
     # Consolidate the SUBMISSION.tsv's, COVERPAGE.tsv's, and INFOTABLE.tsv's into historical_data
     data_processing.consolidate_historical_data(historical_data, submissions, coverpages, infotables, also_return_merged=True)
-    data_validation.peek_into_dataframe(historical_data["merged"])
+    data_validation.debug_historical_data(historical_data)
 
-    data_validation.validate_historical_data(historical_data)
-
-    # TODO: Turn some of the columns in historical_data["infotable"] into numbers like integers (like the value and the shares)
-    # ^^ everything is still a string at the moment
-
-    # return historical_data["merged"]
     return historical_data
 

@@ -71,10 +71,14 @@ def display_historical_data_dataframe_column_datatypes(historical_data):
 
 # High-level function to call some of the above testing functions for the historical data
 # (for abstraction, remove if this is unnecessary)
-def validate_historical_data(historical_data):
+def debug_historical_data(historical_data):
+    peek_into_dataframe(historical_data["merged"])
+
     display_historical_data_memory_usage(historical_data)
     display_historical_data_memory_usage_by_item(historical_data)
+    
     count_duplicate_accession_numbers(historical_data)
+    
     display_historical_data_dataframe_shapes(historical_data)
     display_historical_data_dataframe_column_datatypes(historical_data)
 

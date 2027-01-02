@@ -1,7 +1,9 @@
 import sys
 sys.path.insert(0, "src")
 
+import time
 import data_ingestion
+import utils
 
 def get_chosen_data_columns():
     """
@@ -35,5 +37,13 @@ def get_chosen_data_columns():
 def main():
     historical_data = data_ingestion.extract_13f_data(chosen_data_columns=get_chosen_data_columns())
 
+# Time how long it takes for the code to execute (for testing speed and performance)
+start_time = time.time()
 main()
+end_time = time.time()
 
+program_execution_length_seconds = end_time - start_time
+utils.print_debug(f"Program ran for {program_execution_length_seconds} seconds")
+
+# Current program time:
+# DEBUG: Program ran for 189.4630992412567 seconds

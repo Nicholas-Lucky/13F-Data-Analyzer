@@ -28,6 +28,10 @@
 
 ### [requests 2.34.2](https://pypi.org/project/requests/)
 
+# Python time Module
+
+### [How do I get time of a Python program's execution?](https://stackoverflow.com/questions/1557571/how-do-i-get-time-of-a-python-programs-execution)
+
 # Python Custom Modules
 
 ### [Python – Import module from different directory](https://www.geeksforgeeks.org/python/python-import-module-from-different-directory/)
@@ -75,6 +79,10 @@
 ### [How do I select a subset of a DataFrame?](https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html#)
 
 ### [How to check dtype for all columns in a Pandas dataframe?](https://stackoverflow.com/questions/40353079/how-to-check-dtype-for-all-columns-in-a-pandas-dataframe)
+
+### [pandas.DataFrame.astype](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.astype.html)
+
+### [Improve Pandas Merge performance](https://stackoverflow.com/questions/40860457/improve-pandas-merge-performance)
 
 # Python Methods
 

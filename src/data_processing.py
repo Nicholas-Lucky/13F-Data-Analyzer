@@ -3,7 +3,6 @@ import data_validation
 import utils
 
 def consolidate_historical_data(historical_data, submissions, coverpages, infotables, also_return_merged=False):
-    # TODO: This is not tested yet, test it when you can
     historical_data["submission"] = pd.concat(objs=submissions, ignore_index=True)
     utils.print_debug("submisions concatenated into historical_data")
 
@@ -11,6 +10,7 @@ def consolidate_historical_data(historical_data, submissions, coverpages, infota
     utils.print_debug("coverpages concatenated into historical_data")
 
     historical_data["infotable"] = pd.concat(objs=infotables, ignore_index=True)
+    set_infotable_number_columns_datatype(historical_data)
     utils.print_debug("infotables concatenated into historical_data")
 
     """ In case we don't actually need to merge the entire historical data dataframes
@@ -39,6 +39,13 @@ def merge_dataframes_horizontally_hardcoded(on, submission, coverpage, infotable
         to a one row in SUBMISSION.tsv with that same accession number. On the other hand, multiple rows in
         INFOTABLE.tsv can correspond to the same accession number, so when merging with infotable, we use a
         one-to-many relationship """
+
+    """ TODO: See if there's a way to use the index and join methods instead to of the merge() function
+              to make merging faster
+              
+              Current program time is 189.46 seconds
+
+              Source: https://stackoverflow.com/questions/40860457/improve-pandas-merge-performance """
     
     # TODO: Should we worry about overlapping columns?
     # TODO: What kind of join/merge shoud we do?
@@ -84,3 +91,17 @@ def relavant_tsvs_to_dataframes(data_folder_path, chosen_data_columns={"submissi
     dataframes_to_return["merged"] = merged_data
     return dataframes_to_return
 
+def set_infotable_number_columns_datatype(historical_data, datatype_to_change_to="float64"):
+    if historical_data["infotable"] is None:
+        utils.print_debug("infotable in set_infotable_number_columns_datatype() call is None")
+        return
+
+    number_column_datatypes = {
+        "VALUE": datatype_to_change_to,
+        "SSHPRNAMT": datatype_to_change_to,
+        "VOTING_AUTH_SOLE": datatype_to_change_to,
+        "VOTING_AUTH_SHARED": datatype_to_change_to,
+        "VOTING_AUTH_NONE": datatype_to_change_to
+    }
+
+    historical_data["infotable"] = historical_data["infotable"].astype(number_column_datatypes)
